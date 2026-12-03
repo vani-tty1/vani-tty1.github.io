@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "vite  --port 8000 --host --open",
     "build:memerist": "npx @tailwindcss/cli -i memerist/input.css -o memerist/output.css --minify",
-    "build:velocity": "npx @tailwindcss/cli -i velocity/input.css -o velocity/output.css --minify",
+    "build:bitrate": "npx @tailwindcss/cli -i bitrate/input.css -o bitrate/output.css --minify",
     "memerist:images": "mkdir -p memerist/assets/optimized && npx sharp -i memerist/assets/*.png -o memerist/assets/optimized/ -f avif --quality 80",
-    "velocity:images": "mkdir -p velocity/assets/optimized && npx sharp -i velocity/assets/*.png -o velocity/assets/optimized/ -f avif --quality 80"
+    "bitrate:images": "mkdir -p bitrate/assets/optimized && npx sharp -i bitrate/assets/*.png -o bitrate/assets/optimized/ -f avif --quality 80"
   },
   "devDependencies": {
     "vite": "^6.0.0",
