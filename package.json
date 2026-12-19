@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "vite  --port 8000 --host --open",
-    "build:memerist": "npx @tailwindcss/cli -i memerist/input.css -o memerist/output.css --minify",
-    "build:bitrate": "npx @tailwindcss/cli -i bitrate/input.css -o bitrate/output.css --minify",
-    "memerist:images": "mkdir -p memerist/assets/optimized && npx sharp -i memerist/assets/*.png -o memerist/assets/optimized/ -f avif --quality 80",
-    "bitrate:images": "mkdir -p bitrate/assets/optimized && npx sharp -i bitrate/assets/*.png -o bitrate/assets/optimized/ -f avif --quality 80"
+    "dev": "vite --port 8000 --host --open",
+    "build": "npm run build:memerist && npm run build:bitrate",
+    "build:memerist": "tailwindcss -i memerist/input.css -o memerist/output.css --minify",
+    "build:bitrate": "tailwindcss -i bitrate/input.css -o bitrate/output.css --minify",
+    "images": "npm run images:memerist && npm run images:bitrate",
+    "images:memerist": "mkdir -p memerist/assets/optimized && sharp -i memerist/assets/*.png -o memerist/assets/optimized/ -f avif --quality 80",
+    "images:bitrate": "mkdir -p bitrate/assets/optimized && sharp -i bitrate/assets/*.png -o bitrate/assets/optimized/ -f avif --quality 80"
   },
   "devDependencies": {
     "vite": "^6.0.0",
@@ -17,7 +19,7 @@
     "sharp-cli": "^6.1.0"
   },
   "allowScripts": {
-    "@parcel/watcher@2.5.1": true,
-    "esbuild@0.25.12": true
+    "esbuild@0.25.12": true,
+    "@parcel/watcher@2.6.0": true
   }
 }
