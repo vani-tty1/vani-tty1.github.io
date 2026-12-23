@@ -1,117 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>vani-tty1</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" sizes="32x32" href="public/fish.jpeg">
+  <link rel="icon" href="public/fish.jpeg">
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-pattern"></div>
-  <div class="insignia"></div>
-  <div class="hero-avatar-wrap">
-    <img src="public/fish.jpeg" alt="Profile" class="profile-image">
-  </div>
-  <div class="hero-info">
-    <h1 class="hero-title">vani-tty1</h1>
-    <p class="hero-description">no exception to the rules</p>
-    <div class="social-links">
-      <a href="https://archlinux.org" class="btn suggested">
-        <span>I use </span>
-        <img src="public/archlinux-logo-white-scalable.svg" alt="Arch Linux" class="icon-sm">
-        <span>BTW</span>
+  <header class="hero">
+    <nav class="hero-header">
+      <a class="logo" href="./">vani-tty1</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Get in Touch</a></li>
+      </ul>
+    </nav>
+
+    <img class="hero-avatar" src="public/fish.jpeg" alt="vani-tty1's avatar, a colorful fish">
+
+    <div class="hero-banners">
+      <a class="hero-banner" href="https://archlinux.org">
+        <span class="hero-banner-text">
+          <strong>I use Arch, BTW</strong>
+          <span>Visit <b>archlinux.org</b></span>
+        </span>
+        <span class="btn suggested">
+          <img class="arch-logo" src="public/archlinux-logo-white-scalable.svg" alt="Arch Linux">
+        </span>
       </a>
-      <a href="https://github.com/vani-tty1" class="btn suggested">
-        <img src="public/github-mark.svg" alt="">
-        <span>Github</span>
-      </a>
-      <a href="https://open.spotify.com/user/31f7365er6j35exbsg4h2gx4vxle" class="btn">
-        <img src="public/Primary_Logo_Green_RGB.svg" alt="Spotify">
-        <span>Spotify</span>
+      <a class="hero-banner" href="https://github.com/vani-tty1">
+        <span class="hero-banner-text">
+          <strong>See What I'm Building</strong>
+          <span>My Projects</span>
+        </span>
+        <span class="btn suggested"><img class="btn-icon github-icon" src="public/github-mark.svg" alt="">GitHub</span>
       </a>
     </div>
-  </div>
-</section>
+  </header>
 
-
-  <main class="container">
-    <section class="section">
-      <div class="section-header">
-        <h2>Featured Projects</h2>
-        <p>Some things I've built while drinking a lot of Redbull</p>
+  <main>
+    <section class="container split" id="projects">
+      <div>
+        <h2>Memerist</h2>
+        <p>A simple meme editor for Linux, built in C with GTK and libadwaita.</p>
+        <a class="btn" href="memerist/">View App Page</a>
       </div>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="memerist/assets/optimized/preview-dark.avif">
+        <img src="memerist/assets/optimized/preview.avif" alt="Memerist editing a cat picture">
+      </picture>
+    </section>
 
-      <div class="projects-grid">
+    <section class="container split image-first">
+      <div>
+        <h2>Bitrate</h2>
+        <p>A simple speedtest app for Linux, powered by LibreSpeed.</p>
+        <a class="btn" href="bitrate/">View App Page</a>
+      </div>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="bitrate/assets/optimized/preview-dark.avif">
+        <img src="bitrate/assets/optimized/preview.avif" alt="Bitrate showing a finished speed test">
+      </picture>
+    </section>
 
-        <div class="project-card">
-          <img src="public/memerist.svg" class="project-icon" alt="">
-          <h3 class="project-title">Memerist</h3>
-          <p class="project-description">
-            A simple meme editor for Linux.
-          </p>
-          <div class="project-tags">
-            <span class="tag">C</span>
-            <a class="tag" href="https://gtk.org">gtk</a>
-            <a class="tag" href="https://gnome.pages.gitlab.gnome.org/libadwaita/">libadwaita</a>
-            <a class="tag" href="https://mesonbuild.com/">meson</a>
-            <a class="tag" href="https://imagemagick.org">ImageMagick</a>
-            <a class="tag" href="https://flatpak.org">flatpak</a>
-            <a class="tag" href="https://gnome.pages.gitlab.gnome.org/blueprint-compiler/">blueprint-compiler</a>
-          </div>
-          <a href="memerist/" class="btn">View App Page →</a>
-        </div>
+    <section class="container">
+      <h2>More Work</h2>
+      <div class="tiles">
+        <article class="tile">
+          <img src="public/extension-manager.svg" alt="">
+          <h3>Extension Manager</h3>
+          <p>I maintain an RPM package for it, much smaller on disk than the Flatpak.</p>
+          <a class="btn" href="https://copr.fedorainfracloud.org/coprs/vaniiiiii/extension-manager/">View Repository</a>
+        </article>
+        <article class="tile">
+          <img src="public/mafty.svg" alt="">
+          <h3>More Coming Soon</h3>
+          <p>God gives his toughest battles to his strongest soldiers.</p>
+        </article>
+      </div>
+    </section>
 
-        <div class="project-card">
-          <img src="public/bitrate.svg" class="project-icon" alt="">
-          <h3 class="project-title">Bitrate</h3>
-          <p class="project-description">
-            A simple speedtest app for Linux.
-          </p>
-          <div class="project-tags">
-            <span class="tag">C</span>
-            <a class="tag" href="https://gtk.org">gtk</a>
-            <a class="tag" href="https://gnome.pages.gitlab.gnome.org/libadwaita/">libadwaita</a>
-            <a class="tag" href="https://mesonbuild.com/">meson</a>
-            <a class="tag" href="https://librespeed.org">LibreSpeed</a>
-            <a class="tag" href="https://flatpak.org">flatpak</a>
-            <a class="tag" href="https://gnome.pages.gitlab.gnome.org/blueprint-compiler/">blueprint-compiler</a>
-          </div>
-          <a href="bitrate/" class="btn">View App Page →</a>
-        </div>
-
-        <div class="project-card">
-          <img src="public/extension-manager.svg" class="project-icon" alt="">
-          <h3 class="project-title">Extension Manager (Maintainer)</h3>
-          <p class="project-description">
-            I maintain an rpm package for Extension Manager, much smaller storage compared to flatpak.
-          </p>
-          <div class="project-tags">
-            <a class="tag" href="https://rpm.org">rpm</a>
-            <a class="tag" href="https://copr.fedorainfracloud.org/coprs/">copr</a>
-          </div>
-          <a href="https://copr.fedorainfracloud.org/coprs/vaniiiiii/extension-manager/" class="btn">View Repository →</a>
-        </div>
-
-        <div class="project-card">
-          <h3 class="project-title">🖕 More Coming Soon...</h3>
-          <p class="project-description">
-            God gives his toughest battles to his strongest soldiers.
-          </p>
-          <div class="project-tags">
-            <span class="tag">In Progress</span>
-          </div>
+    <section class="container split" id="contact">
+      <div>
+        <h2>Get in Touch</h2>
+        <p>Follow my work, or see what I'm listening to.</p>
+        <div class="button-grid">
+          <a class="btn square" href="https://github.com/vani-tty1"><img class="btn-icon github-icon" src="public/github-mark.svg" alt="">GitHub</a>
+          <a class="btn square" href="https://open.spotify.com/user/31f7365er6j35exbsg4h2gx4vxle"><img class="btn-icon" src="public/Primary_Logo_Green_RGB.svg" alt="">Spotify</a>
         </div>
       </div>
+      <img src="public/bitrate.svg" alt="">
+    </section>
+
+    <section class="colored-row">
+      <h2>Built in the Open</h2>
+      <p>This website is free software. Take it apart, learn from it, or make it yours.</p>
+      <a class="btn" href="https://github.com/vani-tty1/vani-tty1.github.io">View Source Code</a>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 vani-tty1. Released under the <a href="https://github.com/vani-tty1/vani-tty1.github.io/blob/main/LICENSE">GPLv3</a>.</p>
-    <p><a href="https://github.com/vani-tty1/vani-tty1.github.io">View Source Code</a></p>
+    <ul class="footer-links">
+      <li><a href="memerist/">Memerist</a></li>
+      <li><a href="bitrate/">Bitrate</a></li>
+      <li><a href="https://copr.fedorainfracloud.org/coprs/vaniiiiii/extension-manager/">Copr Repository</a></li>
+      <li><a href="https://github.com/vani-tty1">GitHub</a></li>
+      <li><a href="https://open.spotify.com/user/31f7365er6j35exbsg4h2gx4vxle">Spotify</a></li>
+      <li><a href="https://github.com/vani-tty1/vani-tty1.github.io/blob/main/LICENSE">License (GPLv3)</a></li>
+    </ul>
+    <p class="copyright">
+      © 2026 vani-tty1. Layout adapted from
+      <a href="https://gitlab.gnome.org/Teams/Websites/www.gnome.org/">www.gnome.org</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+    </p>
   </footer>
 
 </body>
