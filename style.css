@@ -135,14 +135,14 @@ ul {
   padding: 1rem var(--page-padding) 3rem;
   text-align: center;
   background:
-    url("public/tris-l.svg") bottom left / 1024px no-repeat,
+    url("public/tris-l.svg") bottom right / 1024px repeat-x,
     linear-gradient(to top, #ccdef9, #fff0);
 }
 
 @media (prefers-color-scheme: dark) {
   .hero {
     background:
-      url("public/tris-d.svg") bottom left / 1024px no-repeat,
+      url("public/tris-d.svg") bottom right / 1024px repeat-x,
       linear-gradient(to top, #433583, #5494e0);
   }
 }
@@ -282,10 +282,78 @@ ul {
 .colored-row {
   margin-top: 3rem;
   padding: 4rem var(--page-padding);
-  background: radial-gradient(at left top, var(--blue5), var(--purple3));
+  background: radial-gradient(at left top, #1c71d8, #103d73);
   color: #fff;
   text-align: center;
   --button-bg: rgb(255 255 255 / 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  .colored-row {
+    background: radial-gradient(at left top, var(--blue5), var(--purple3));
+  }
+}
+
+.sponsors {
+  text-align: center;
+}
+
+.sponsor-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 3rem 0;
+}
+
+.sponsor-list a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  transition: transform 300ms ease-out;
+}
+
+.sponsor-list a:hover {
+  transform: scale(1.1);
+}
+
+.sponsor-list img {
+  display: block;
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.infra-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 3rem 0;
+}
+
+.infra-list a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  transition: transform 300ms ease-out;
+}
+
+.infra-list a:hover {
+  transform: scale(1.1);
+}
+
+.infra-list img {
+  display: block;
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
 }
 
 /* Footer */
